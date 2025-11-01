@@ -43,7 +43,7 @@ For example, `'wgrib_*.sh'` will expand to `wgrib_0.sh, wgrib_1.sh, ...., wgrib_
 
 To run these scripts in parallel using different ranks:
 ```
-${MPI_CMD} rank_run.x 'wgrib_*'
+${MPI_CMD} rank_run.x 'wgrib_*.sh'
 ```
 Note:  
 (1). Each rank will find its corresponding script file; if found, run it; otherwise output information like `[INFO] script not found: wgrib_20.sh`.     
