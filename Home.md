@@ -2,7 +2,7 @@
 For example, we can process 24 hours of grib2 files in 24 ranks using wgrib2, each rank processing a given hour;     
 or we can convert GDAS 80 ensembles to WPS intermediate binary files in 80 ranks using Python tools, each rank processing one member.
 # 1. build
-C compiler and MPI library is enough to compile `rank_run`
+The availability of C compiler and MPI library is enough to compile `rank_run`
 ```
 mkdir build; cd build
 cmake ..
@@ -16,9 +16,9 @@ ${MPI_CMD} rank_run.x <cmdfile|'script_pattern'>
 ## 3.1 `cmdfile`, where each line runs in a rank (except the comment lines)
 Here is an example `cmdfile`:
 ```
-# cmdfile contains lines of commands, each line runs in a rank (or core, or PE)
+# cmdfile contains lines of commands, each line runs in a different rank
 # Uncomment this line to simulate an error exit from rank_run
-echo "I am #1" > 0.txt
+echo "I am #0" > 0.txt
 echo "I am #1" > 1.txt
 echo "I am #2" > 2.txt
 echo "I am #3" > 3.txt
@@ -30,7 +30,7 @@ To run commands in parallel using different ranks:
 ```
 ${MPI_CMD} rank_run.x cmdfile
 ```
-Note: 
+Note:   
 (1) If the number of commands is less than the number of ranks, extra cores will be idle and do nothing.    
 (2) If the number of commands is more than the number of ranks, extra commands will be ignored.    
 (3) If `cmdfile` is missing, `rank_run` will exit with an error.    
