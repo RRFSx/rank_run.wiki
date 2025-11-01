@@ -1,4 +1,4 @@
-`rank_run` is a light-weight MPI tool for running commands/scripts in different MPI ranks so that we execute serials jobs in parallel.     
+`rank_run` is a light-weight MPI tool for running commands/scripts in different MPI ranks so that we execute serial jobs in parallel.     
 For example, we can process 24 hours of grib2 files in 24 ranks using wgrib2, each rank processing a given hour;     
 or we can convert GDAS 80 ensembles to WPS intermediate binary files in 80 ranks using Python tools, each rank processing one member.
 # 1. build
